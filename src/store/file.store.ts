@@ -442,13 +442,11 @@ export class FileStore {
 
     toggleAchievement = (id: string) => {
         const p = this.save.data.PlayerSave.data;
-        if (!Array.isArray(p.achievements)) p.achievements = [];
-        const idx = p.achievements.findIndex((a) => a.ID === id);
-        if (idx >= 0) {
-            p.achievements.splice(idx, 1);
-        } else {
-            p.achievements.push({ ID: id, unlockedOn: Date.now() });
-        }
+        const current = Array.isArray(p.achievements) ? p.achievements : [];
+        const exists = current.some((a) => a.ID === id);
+        p.achievements = exists
+            ? current.filter((a) => a.ID !== id)
+            : [...current, { ID: id, unlockedOn: Date.now() }];
     };
 
     setAchievements = (ids: string[]) => {
@@ -874,8 +872,10 @@ export class FileStore {
         const downloadLink = document.createElement("a");
         downloadLink.style.display = "none";
         downloadLink.href = blobUrl;
-        const match = this.file.name.match(/itburnerSave_(?<ts>\d+)_(?<bn>BN.+?)(?:-H4CKeD)*?(?:\.json|\.json\.gz|\.gz)/);
-        const bn = match?.groups?.bn ?? "BN1x0";
+        const match = this.file.name.match(/itburnerSave_(?<ts>\d+)_BN\d+(?<iter>x\d+)?(?:-H4CKeD)*?(?:\.json|\.json\.gz|\.gz)/);
+        const currentBn = this.save?.data?.PlayerSave?.data?.bitNodeN ?? 1;
+        const iter = match?.groups?.iter ?? "x1";
+        const bn = `BN${currentBn}${iter}`;
         const ext = this._isGzFormat ? ".json.gz" : ".json";
 
         downloadLink.download = `bitburnerSave_${Math.floor(Date.now() / 1000)}_${bn}-H4CKeD${ext}`;

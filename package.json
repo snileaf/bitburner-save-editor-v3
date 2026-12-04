@@ -1,6 +1,6 @@
 {
-  "name": "bitburner-save-editor-v2",
-  "version": "0.2.0",
+  "name": "bitburner-save-editor-v3",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "scripts": {

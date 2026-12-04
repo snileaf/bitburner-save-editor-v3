@@ -48,6 +48,8 @@ const ALWAYS_ENABLED_VIRTUAL_TABS = new Set<EditorTabKey>([
     SLEEVES_TAB_KEY,
     ACHIEVEMENTS_TAB_KEY,
     HACKNET_TAB_KEY,
+    Bitburner.SaveDataKey.CompaniesSave,
+    Bitburner.SaveDataKey.FactionsSave,
 ]);
 
 export default observer(function EditorContainer() {

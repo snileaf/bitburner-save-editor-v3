@@ -23,6 +23,7 @@ import AchievementsSection from "./achievements-section";
 import HacknetSection from "./hacknet-section";
 import BladeburnerSection from "./bladeburner-section";
 import DarknetSection from "./darknet-section";
+import InfiltrationsSection from "./infiltrations-section";
 
 export const CORP_TAB_KEY = "__CorporationTab__";
 export const BONUS_TIME_TAB_KEY = "__BonusTimeTab__";
@@ -85,6 +86,8 @@ export default class EditorSection extends Component<Props> {
                 return <StaneksGiftSection />;
             case Bitburner.SaveDataKey.GoSave:
                 return <GoSection />;
+            case Bitburner.SaveDataKey.InfiltrationsSave:
+                return <InfiltrationsSection />;
             case Bitburner.SaveDataKey.LastExportBonus:
                 return <LastExportBonusView />;
             case Bitburner.SaveDataKey.VersionSave:

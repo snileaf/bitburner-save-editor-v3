@@ -6,6 +6,7 @@ import {
   useCallback,
   useContext,
   useState,
+  useEffect,
 } from "react";
 import clsx from "clsx";
 import { observer } from "mobx-react-lite";
@@ -39,6 +40,10 @@ export default observer(function StatSection({ property, onSubmit }: Props) {
 
   const [value, setValue] = useState(`${currentLevel}`);
 
+  useEffect(() => {
+    setValue(`${currentLevel}`);
+  }, [currentLevel]);
+
   const [editing, setEditing] = useState(false);
 
   const onChange = useCallback<ChangeEventHandler<HTMLInputElement>>((event) => {
@@ -62,7 +67,7 @@ export default observer(function StatSection({ property, onSubmit }: Props) {
       setEditing(false);
       event.preventDefault();
     },
-    [property, onSubmit, value, data, isV2, skillMult]
+    [property, onSubmit, value, data, isV2, skillMult, bnMult]
   );
 
   return (

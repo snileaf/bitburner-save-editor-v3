@@ -20,6 +20,7 @@ const BITNODES: { n: number; name: string; maxSf: number; note: string }[] = [
     { n: 12, name: "The Recursion", maxSf: 9999, note: "Uncapped level; boosts NeuroFlux Governor and weakens BN12" },
     { n: 13, name: "They're lunatics", maxSf: 3, note: "Unlocks Stanek's Gift and expands grid size" },
     { n: 14, name: "IPvGO Subnet Takeover", maxSf: 3, note: "Boosts IPvGO bonuses, unlocks cheat API and bonus power" },
+    { n: 15, name: "The Darknet", maxSf: 3, note: "Unlocks TOR, DarkscapeNavigator.exe, full darknet, and Charisma/auth speed bonuses" },
 ];
 
 type BooleanBitNodeOption = Exclude<
